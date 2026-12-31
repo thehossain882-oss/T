@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student, teacher, or admin personal profile document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Full display name." },
+        "email": { "type": "string", "description": "Verified account email (PII)." },
+        "studentClass": { "type": "string", "description": "Class level (class_6 to class_10) or staff." },
+        "language": { "type": "string", "enum": ["bn", "en"], "description": "Preferred app language." },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"], "description": "Server-protected RBAC role." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo HTTPS URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "email", "studentClass", "language", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership document checked by isAdmin().",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Academic class (Class 6 to Class 10).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "gradeNumber": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "nameBn", "gradeNumber", "sortOrder", "published", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Subject associated with a class.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "name": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "name", "nameBn", "iconKey", "sortOrder", "published", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Chapter-wise study notes authored by admins/teachers.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "title": { "type": "string" },
+        "chapter": { "type": "string" },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "language": { "type": "string", "enum": ["bn", "en"] },
+        "authorName": { "type": "string" },
+        "authorId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "subjectName", "title", "chapter", "content", "language", "authorName", "authorId", "published", "createdAt", "updatedAt"]
+    },
+    "PdfDocumentItem": {
+      "title": "PdfDocumentItem",
+      "description": "PDF Library metadata pointing to an authorized HTTPS PDF URL.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "title": { "type": "string" },
+        "chapter": { "type": "string" },
+        "description": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "fileSizeLabel": { "type": "string" },
+        "pageCount": { "type": "integer" },
+        "authorId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "subjectName", "title", "chapter", "pdfUrl", "authorId", "published", "createdAt", "updatedAt"]
+    },
+    "LearningLesson": {
+      "title": "LearningLesson",
+      "description": "Interactive chapter lesson with explanations, Q&A, and MCQ quiz items.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapter": { "type": "string" },
+        "topicTitle": { "type": "string" },
+        "explanation": { "type": "string" },
+        "keyPoints": { "type": "array" },
+        "qaItems": { "type": "array" },
+        "mcqs": { "type": "array" },
+        "sortOrder": { "type": "integer" },
+        "authorId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "subjectName", "chapter", "topicTitle", "explanation", "sortOrder", "authorId", "published", "createdAt", "updatedAt"]
+    },
+    "VideoClass": {
+      "title": "VideoClass",
+      "description": "Educational video class linked via YouTube or authorized video URL.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "chapter": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["youtube", "direct"] },
+        "authorId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "subjectId", "subjectName", "chapter", "title", "videoUrl", "sourceType", "authorId", "published", "createdAt", "updatedAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Official educational notice published by admin/teacher.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "important": { "type": "boolean" },
+        "publishedDateLabel": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "important", "publishedDateLabel", "authorName", "authorId", "published", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Student-saved bookmark scoped under users/{userId}/bookmarks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["material", "pdf", "lesson", "video", "notice"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "classId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType", "title", "createdAt"]
+    },
+    "StudentProgress": {
+      "title": "StudentProgress",
+      "description": "Student learning progress, quiz attempts, recent opens, and read notices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["material", "pdf", "lesson", "quiz", "video", "notice"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "classId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "readNotice": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType", "title", "completed", "readNotice", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles with PII isolation." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Trusted admin membership records." },
+    "/classes/{classId}": { "schema": { "$ref": "#/entities/SchoolClass" }, "description": "Classes 6 to 10." },
+    "/subjects/{subjectId}": { "schema": { "$ref": "#/entities/Subject" }, "description": "Subjects per class." },
+    "/studyMaterials/{materialId}": { "schema": { "$ref": "#/entities/StudyMaterial" }, "description": "Chapter-wise study materials." },
+    "/pdfLibrary/{pdfId}": { "schema": { "$ref": "#/entities/PdfDocumentItem" }, "description": "PDF Library metadata." },
+    "/learningContent/{contentId}": { "schema": { "$ref": "#/entities/LearningLesson" }, "description": "Interactive lessons and MCQs." },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/VideoClass" }, "description": "Video classes." },
+    "/notices/{noticeId}": { "schema": { "$ref": "#/entities/Notice" }, "description": "Notice board announcements." },
+    "/users/{userId}/bookmarks/{bookmarkId}": { "schema": { "$ref": "#/entities/Bookmark" }, "description": "User bookmarks." },
+    "/users/{userId}/studentProgress/{progressId}": { "schema": { "$ref": "#/entities/StudentProgress" }, "description": "User progress, recent items, quiz scores, and read notices." }
+  }
+}
